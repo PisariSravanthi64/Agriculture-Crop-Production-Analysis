@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agriculture Data Insights</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #eee;
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #222;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            background: #fafafa;
+        }
+
+        .hero-text {
+            width: 50%;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffe5d5;
+            color: #e85d04;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            margin-right: 10px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            background: #e85d04;
+            color: white;
+        }
+
+        .story-btn {
+            border: 1px solid #e85d04;
+            color: #e85d04;
+            background: white;
+        }
+
+        .hero-image {
+            width: 40%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 70px 10%;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-image {
+            width: 50%;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            width: 50%;
+        }
+
+        .about-text h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero,
+            .about-content {
+                flex-direction: column;
+            }
+
+            .hero-text,
+            .hero-image,
+            .about-image,
+            .about-text {
+                width: 100%;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+    .dashboard-section {
+    padding: 60px 8%;
+    text-align: center;
+    background: #ffffff;
+}
+
+.dashboard-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.dashboard-section p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.dashboard-box {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+
+.dashboard-box iframe {
+    width: 100%;
+    height: 700px;
+    border: none;
+}
+
+.story-section {
+    padding: 60px 12%;
+    text-align: center;
+    background: #f8f8f8;
+}
+
+.story-section h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.story-section p {
+    max-width: 850px;
+    margin: 15px auto;
+    line-height: 1.8;
+    color: #555;
+}
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>India's Agricultural Crop Production Analysis</h1>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <span class="tag">Data Analysis</span>
+
+            <h2>Agriculture Data Insights</h2>
+
+            <p>
+                A comprehensive look at crop yields, climate impact,
+                and modern farming trends in India.
+            </p>
+
+            <p>
+                Explore interactive dashboards and data stories designed
+                to help you make informed, data-driven decisions for
+                the future of agriculture.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/dashboard" class="btn dashboard-btn">
+                    View Dashboard
+                </a>
+
+                <a href="/story" class="btn story-btn">
+                    Read the Story
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='agri.jpg') }}"
+                 alt="Agriculture">
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+
+        <div class="about-content">
+
+            <div class="about-image">
+                <img src="{{ url_for('static', filename='crop.jpg') }}"
+                     alt="Agricultural field">
+            </div>
+
+            <div class="about-text">
+
+                <h2>About Our Data</h2>
+
+                <p>
+                    Our interactive dashboard provides insights into
+                    agricultural production, crop trends and farming
+                    patterns.
+                </p>
+
+                <p>
+                    The data helps users understand production trends
+                    and make better data-driven decisions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+<!-- About Our Data -->
+<section style="padding:60px 10%; background:#fafafa;">
+    <div style="display:flex; align-items:center; gap:50px; flex-wrap:wrap;">
+
+        <img src="{{ url_for('static', filename='crop.jpg') }}"
+             alt="Agriculture Data"
+             style="width:48%; max-width:600px; border-radius:15px;">
+
+        <div style="flex:1; min-width:300px;">
+            <h2>About Our Data</h2>
+
+            <p>
+                Our interactive dashboard provides insights into India's
+                agricultural crop production, crop trends, climate impact,
+                and modern farming patterns.
+            </p>
+
+            <p>
+                The data helps users understand production trends and
+                make better data-driven decisions for the future of
+                agriculture.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- What Makes This Dashboard Special -->
+<section style="padding:60px 8%; text-align:center;">
+
+    <h2>What Makes This Dashboard Special</h2>
+
+    <p>
+        Comprehensive, interactive, and actionable metrics for modern agriculture.
+    </p>
+
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:25px;
+        margin-top:40px;
+    ">
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>📊 Data Visualization</h3>
+            <p>
+                Easily understand complex agricultural data through
+                interactive and visually appealing Tableau dashboards.
+            </p>
+        </div>
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>🌦️ Climate Tracking</h3>
+            <p>
+                Monitor weather patterns and climate shifts to understand
+                their direct impact on farming operations.
+            </p>
+        </div>
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>🌾 Yield Forecasting</h3>
+            <p>
+                Use historical crop yield data to understand production
+                trends and support future planning.
+            </p>
+        </div>
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>🌍 Global Insights</h3>
+            <p>
+                Compare agricultural performance across different regions
+                to identify successful trends and opportunities.
+            </p>
+        </div>
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>💧 Resource Management</h3>
+            <p>
+                Understand water, soil, and resource distribution to
+                promote sustainable farming practices.
+            </p>
+        </div>
+
+        <div style="padding:25px; border-radius:12px; background:#f8f8f8;">
+            <h3>📈 Market Economics</h3>
+            <p>
+                Analyze agricultural production and economic trends to
+                support better decision-making.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Agriculture Dashboard -->
+<section style="padding:60px 8%; text-align:center; background:#fafafa;">
+
+    <h2>Agriculture Insight Dashboard</h2>
+
+    <p>
+        Interactive data visualizations powered by Tableau
+    </p>
+
+    <a href="/dashboard"
+       style="
+       display:inline-block;
+       margin-top:20px;
+       padding:14px 30px;
+       background:#f26522;
+       color:white;
+       text-decoration:none;
+       border-radius:25px;
+       font-weight:bold;
+       ">
+       View Agriculture Dashboard
+    </a>
+
+</section>
+<!-- Agriculture Insight Dashboard -->
+<section class="dashboard-section">
+    <h2>Agriculture Insight Dashboard</h2>
+    <p>Interactive data visualizations powered by Tableau</p>
+
+    <div class="dashboard-box">
+        <iframe
+            src="https://public.tableau.com/views/IndiaAgriculturalProductionTrends/AgriculturalInsightsStory?:language=en-GB&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+            width="100%"
+            height="700"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
+    </div>
+</section>
+<section class="dashboard-section">
+
+    <h2>Agriculture Insight Dashboard</h2>
+
+    <p>Interactive data visualizations powered by Tableau</p>
+
+    <div class="dashboard-container">
+      <iframe
+    src="http://127.0.0.1:5000/dashboard"
+    width="100%"
+    height="800"
+    style="border:none; border-radius:15px;">
+</iframe>  
+    </div>
+
+</section>
+
+<!-- Agriculture Insight Story -->
+<section class="story-section">
+    <h2>Agriculture Insight Story</h2>
+
+    <p>
+        Explore India's agricultural crop production through
+        interactive data and visual insights.
+    </p>
+
+    <p>
+        The dashboard helps understand crop production,
+        regional differences, production trends and other
+        important agricultural patterns.
+    </p>
+</section>
+<!-- Agriculture Insight Dashboard -->
+
+</body>
+</html>

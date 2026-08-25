@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agriculture Insight Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f4;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            padding: 35px 20px 25px;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #777;
+            margin-top: 10px;
+        }
+
+        .dashboard {
+            width: 92%;
+            max-width: 1300px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            min-height: 300px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #365f3b;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .chart-box {
+            height: 230px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🌾 Agriculture Insight Dashboard</h1>
+        <p>Interactive agricultural data visualization and analysis</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>🌾 Total Agricultural Production</h2>
+            <div class="chart-box">
+                <canvas id="totalProduction"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Production by Crop</h2>
+            <div class="chart-box">
+                <canvas id="cropProduction"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📈 Year-wise Production</h2>
+            <div class="chart-box">
+                <canvas id="yearProduction"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌱 Crop Comparison</h2>
+            <div class="chart-box">
+                <canvas id="cropComparison"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🥧 Crop Distribution</h2>
+            <div class="chart-box">
+                <canvas id="cropDistribution"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌾 Production Trend</h2>
+            <div class="chart-box">
+                <canvas id="productionTrend"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        // Total Agricultural Production
+        new Chart(document.getElementById("totalProduction"), {
+            type: "bar",
+            data: {
+                labels: ["2020", "2021", "2022", "2023", "2024"],
+                datasets: [{
+                    label: "Production",
+                    data: [120, 150, 175, 190, 220],
+                    backgroundColor: "#81c784"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Production by Crop
+        new Chart(document.getElementById("cropProduction"), {
+            type: "bar",
+            data: {
+                labels: ["Rice", "Wheat", "Cotton", "Maize", "Sugarcane"],
+                datasets: [{
+                    label: "Production",
+                    data: [180, 165, 130, 115, 160],
+                    backgroundColor: [
+                        "#66bb6a",
+                        "#81c784",
+                        "#a5d6a7",
+                        "#4caf50",
+                        "#388e3c"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Year-wise Production
+        new Chart(document.getElementById("yearProduction"), {
+            type: "line",
+            data: {
+                labels: ["2020", "2021", "2022", "2023", "2024"],
+                datasets: [{
+                    label: "Production",
+                    data: [120, 145, 160, 185, 220],
+                    borderColor: "#388e3c",
+                    tension: 0.4,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Crop Comparison
+        new Chart(document.getElementById("cropComparison"), {
+            type: "bar",
+            data: {
+                labels: ["Rice", "Wheat", "Cotton", "Maize"],
+                datasets: [{
+                    label: "Production",
+                    data: [200, 170, 140, 125],
+                    backgroundColor: "#66bb6a"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Crop Distribution
+        new Chart(document.getElementById("cropDistribution"), {
+            type: "doughnut",
+            data: {
+                labels: ["Rice", "Wheat", "Cotton", "Maize"],
+                datasets: [{
+                    data: [35, 25, 20, 20],
+                    backgroundColor: [
+                        "#66bb6a",
+                        "#81c784",
+                        "#a5d6a7",
+                        "#388e3c"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+
+        // Production Trend
+        new Chart(document.getElementById("productionTrend"), {
+            type: "line",
+            data: {
+                labels: ["2020", "2021", "2022", "2023", "2024"],
+                datasets: [{
+                    label: "Production",
+                    data: [100, 125, 150, 180, 210],
+                    borderColor: "#2e7d32",
+                    backgroundColor: "#a5d6a7",
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+    </script>
+<!-- What Makes This Dashboard Special -->
+<section style="
+    padding: 60px 8%;
+    text-align: center;
+    background: #f5f8f3;
+">
+
+    <h2 style="
+        font-size: 32px;
+        color: #245c36;
+        margin-bottom: 10px;
+    ">
+        🌾 What Makes This Dashboard Special
+    </h2>
+
+    <p style="
+        font-size: 17px;
+        color: #666;
+        margin-bottom: 35px;
+    ">
+        Comprehensive, interactive, and actionable insights for modern agriculture.
+    </p>
+
+    <div style="
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1100px;
+        margin: auto;
+    ">
+
+        <div style="
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        ">
+            <div style="font-size: 40px;">📊</div>
+            <h3>Crop Analysis</h3>
+            <p>Analyze crop production and performance.</p>
+        </div>
+
+        <div style="
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        ">
+            <div style="font-size: 40px;">🌍</div>
+            <h3>State Comparison</h3>
+            <p>Compare agricultural production across states.</p>
+        </div>
+
+        <div style="
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        ">
+            <div style="font-size: 40px;">📈</div>
+            <h3>Production Trends</h3>
+            <p>Understand agricultural trends over time.</p>
+        </div>
+
+        <div style="
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        ">
+            <div style="font-size: 40px;">🌱</div>
+            <h3>Actionable Insights</h3>
+            <p>Discover useful insights for better decisions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
